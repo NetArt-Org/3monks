@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scroll Animation</title>
+  <style>
+    .section {
+      position: relative;
+      height: 200vh; /* enough height for scrolling */
+      overflow: hidden;
+      background: #f4f4f4;
+    }
+
+    .scroll-image {
+      position: absolute;
+      top: 30%;
+      left: 0;
+      transform: translateX(0);
+      transition: transform 0.1s linear;
+      will-change: transform;
+    }
+  </style>
+</head>
+<body>
+  <div class="section" id="scroll-section">
+    <img 
+      src="./media/bg-cloud-home.avif" 
+      alt="Big white cloud on grey background" 
+      class="scroll-image" 
+    />
+  </div>
+
+  <script>
+    const section = document.getElementById("scroll-section");
+    const image = section.querySelector(".scroll-image");
+
+    section.addEventListener("scroll", () => {
+      const scrollTop = section.scrollTop; 
+      const sectionHeight = section.offsetHeight;
+      
+      // progress = scroll % of section
+      const progress = scrollTop / sectionHeight;
+
+      // move image smoothly to the right
+      const translateX = Math.min(progress * 500, window.innerWidth); 
+      image.style.transform = `translateX(${translateX}px)`;
+    });
+  </script>
+</body>
+</html>
